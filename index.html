@@ -55,7 +55,7 @@ a{color:inherit}
 </style>
 <header class="top"><div class="wrap">
   <div class="brand">Edificio Espacio Freire · Bitácora postventa</div>
-  <nav aria-label="Secciones"><a href="#dias">Días de espera</a><a href="#casos">Casos</a><a href="#respuestas">Cómo responde Aitue</a><a href="#comprar">Antes de comprar</a><a href="#metodo">Metodología</a></nav>
+  <nav aria-label="Secciones"><a href="#dias">Días de espera</a><a href="#casos">Casos</a><a href="#respuestas">Cómo responde Aitue</a><a href="#promesas">Promesas</a><a href="#reclamos-publicos">Otros reclamos</a><a href="#comprar">Antes de comprar</a><a href="#metodo">Metodología</a></nav>
 </div></header>
 
 <style>
@@ -125,7 +125,7 @@ a{color:inherit}
 </style>
 <section class="band" id="dias"><div class="wrap">
   <div class="gh">
-    <h2>El más antiguo lleva 405 días sin solución</h2>
+    <h2>El más antiguo lleva 430 días sin solución</h2>
     <div class="key"><span><i style="background:var(--red)"></i>Abierto al 10 dic</span><span><i style="background:var(--grn)"></i>Cerrado</span><span><i style="border:2px solid var(--ink);border-radius:50%;width:10px;height:10px"></i>Correo enviado o recibido</span></div>
   </div>
   <div class="gantt" id="gantt"></div>
@@ -181,6 +181,7 @@ q{font-style:italic}
     <div>
       <p class="meta">Respuestas de Postventa Aitue registradas en esta bitácora, según su contenido.</p>
       <div class="rows" id="tally"></div>
+      <p class="meta" id="rt" style="margin-top:14px;font-size:15px;color:var(--ink)"></p>
     </div>
     <ul class="quotes">
       <li><blockquote>«La central no presenta fallas»</blockquote><cite>Postventa Aitue, 10 nov. Atribuyó las fallas del portón a telas de araña y a falta de mantención. Seis días después, un técnico independiente encontró la placa bloqueada y un motor no apto para un condominio.</cite></li>
@@ -189,6 +190,79 @@ q{font-style:italic}
       <li><blockquote>«Somos los principales interesados en resolver»</blockquote><cite>Postventa Aitue, 26 nov, sobre la piscina. Desde el 2 de diciembre no se registran trabajos.</cite></li>
     </ul>
   </div>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px 8px 0;border-bottom:2px solid var(--ink)}
+.tbl td{padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.chip{display:inline-block;font:700 12px Archivo,sans-serif;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.chip.r{color:var(--red);background:var(--redbg)}
+.chip.g{color:var(--grn);background:var(--grnbg)}
+.chip.a{color:var(--amb);background:color-mix(in srgb,var(--amb) 14%,transparent)}
+.chip.n{color:var(--mute);background:var(--band)}
+.sec2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(18px,4vw,48px);align-items:start}
+.sec2 h2{font-size:clamp(24px,3vw,32px)}
+.sec2 .lead{margin:12px 0 0;color:var(--mute)}
+.big{font:800 clamp(40px,6vw,64px)/1 Archivo,sans-serif;color:var(--red);margin-top:16px}
+@media(max-width:760px){.sec2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.tbl.stack thead{display:none}
+.tbl.stack,.tbl.stack tbody,.tbl.stack tr,.tbl.stack td{display:block;width:100%}
+.tbl.stack tr{border-bottom:1px solid var(--line);padding:10px 0}
+.tbl.stack td{border:0;padding:2px 0;white-space:normal}
+}
+</style>
+<section class="band" id="planilla"><div class="wrap sec2">
+  <div>
+    <h2>La planilla de Aitue: defectos que pasan a ser «mantención»</h2>
+    <div class="big" id="pl-n"></div>
+    <p class="lead">En la planilla de seguimiento que Aitue envió el 13 de julio de 2026, varias de las 18 observaciones de la comunidad quedaron clasificadas como mantención o como mejora que debe pagar la comunidad. El texto de la columna central es de Aitue.</p>
+  </div>
+  <div class="scroll"><table class="tbl stack" id="pl"><thead><tr><th>N°</th><th>Observación de la comunidad</th><th>Respuesta de Aitue</th><th>Resultado</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" id="promesas" style="background:var(--band)"><div class="wrap sec2">
+  <div>
+    <h2>Lo que Aitue prometió con fecha</h2>
+    <div class="big" id="pr-n"></div>
+    <p class="lead">Compromisos cumplidos. Son los compromisos con plazo tomados de las actas y correos de Aitue entre septiembre y noviembre de 2026. «Sin registro» significa que ningún correo confirma que se hizo.</p>
+  </div>
+  <div class="scroll"><table class="tbl stack" id="pr"><thead><tr><th>Plazo</th><th>Compromiso</th><th>Qué pasó</th><th>Estado</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.bld{display:grid;gap:3px;max-width:420px}
+.fl{display:grid;grid-template-columns:4.2em minmax(0,1fr);align-items:center;gap:8px;font-size:13px}
+.fl span{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.fl div{height:22px;background:var(--band);border:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:0 6px}
+.fl i{display:block;height:10px;border-radius:2px}
+.fl i.w{width:28px;background:var(--red)}
+.fl i.v{width:28px;background:var(--amb)}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.lg i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+</style>
+<section class="band" id="departamentos"><div class="wrap sec2">
+  <div>
+    <h2>No es solo en las áreas comunes</h2>
+    <p class="lead">La propia planilla de ventanas de Aitue, de septiembre de 2026, registra 10 departamentos con problemas en sus ventanas, repartidos en 9 de los 15 pisos: 6 con filtraciones de agua, 1 con filtración de aire, 2 con termopaneles por cambiar y 1 con una hoja de ventana de cocina por reemplazar.</p>
+    <p class="lead">En julio, además, hubo daños por filtraciones en los pisos 8 a 12 asociados a válvulas de presión, que Aitue reparó. Y tras las lluvias de julio, varios propietarios informaron agua dentro de sus departamentos.</p>
+    <p class="lead" style="font-size:13px">No publicamos números de departamento.</p>
+  </div>
+  <div>
+    <div class="bld" id="bld" aria-label="Pisos del edificio con problemas registrados"></div>
+    <div class="lg"><span><i style="background:var(--red)"></i>Ventanas en reparación (planilla de Aitue, sep 2026)</span><span><i style="background:var(--amb)"></i>Filtraciones por válvulas de presión (jul 2026, reparadas)</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="reclamos-publicos" style="background:var(--band)"><div class="wrap sec2">
+  <div>
+    <h2>No somos los únicos</h2>
+    <p class="lead">En Reclamos.cl hay otros reclamos públicos contra Inmobiliaria Aitue, entre 2017 y 2026, de compradores de casas y departamentos. De los 7 que tienen estado publicado, 6 figuran como no resueltos.</p>
+    <p class="lead" style="font-size:13px">No verificamos estos reclamos: son de terceros. Los anteriores a 2022 aparecen listados como «reclamos similares» en <a href="https://www.reclamos.cl/reclamo/2026/apr/inmobiliaria-aitue-p-sima-post-venta" rel="noopener nofollow">la página del reclamo de 2026</a>.</p>
+  </div>
+  <div class="scroll"><table class="tbl stack" id="rc"><thead><tr><th>Fecha</th><th>Reclamo publicado</th><th>Estado en el sitio</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
 <style>
@@ -210,7 +284,7 @@ q{font-style:italic}
   <p class="lead">Somos copropietarios de un edificio de Aitue. Llegamos a esta conclusión por lo que está documentado más arriba, no por un mal día.</p>
   <div class="why">
     <div><h3>La construcción falla</h3><p>Agua que entra por el techo, los muros y las ventanas, y un subterráneo que se inunda. Diez departamentos con ventanas en reparación según la propia planilla de Aitue. Una piscina que lleva más de un año sin quedar bien.</p></div>
-    <div><h3>La postventa no resuelve</h3><p>De 50 respuestas registradas, 21 son acuses de recibo sin fecha y solo 5 entregan lo pedido. Plazos como «antes de la temporada» o «la semana del 26 de octubre» no se cumplieron.</p></div>
+    <div><h3>La postventa no resuelve</h3><p>De 52 respuestas registradas, 21 son acuses de recibo sin fecha y solo 6 entregan lo pedido; de 14 compromisos con fecha, cumplió 3. Plazos como «antes de la temporada» o «la semana del 26 de octubre» no se cumplieron.</p></div>
     <div><h3>El costo termina en los dueños</h3><p>Sellos que habría que mantener cada 6 meses en un edificio de 15 pisos, sensores «fuera de garantía», portones que la comunidad tuvo que diagnosticar y cotizar por su cuenta, y reembolsos rechazados.</p></div>
   </div>
   <div class="chk">
@@ -288,7 +362,9 @@ const CASES=[
 {id:'portones',t:'Portones vehiculares, pisos 1 y −1',s:'o',from:'2026-07-01',
  sum:'Fallas repetidas en los dos portones de acceso. Dos informes técnicos coinciden en que la placa se bloquea y el motor no está hecho para el uso de un condominio. Al 10 de diciembre no hay proveedor ni fecha para el cambio.',
  ev:[['2026-07-01','c','En reunión con Aitue: portón de acceso del piso 1 en mal estado.'],
- ['2026-07-08','c','Nueva falla después de las 20:00. Se reprograma a mano, aunque la central se había cambiado poco antes (según Aitue, con garantía hasta julio de 2027).'],
+ ['2026-07-04','a','Reemplaza la central del portón.','solucion'],
+ ['2026-07-08','c','Nueva falla después de las 20:00. Se reprograma a mano, cuatro días después del cambio de central.'],
+ ['2026-07-10','a','Para que el portón funcione, su contratista instala brazos antiguos que se habían retirado del −1 por falla y que se repararon para emergencias. Aitue aclara que la garantía de los brazos es de 6 meses a 1 año.','parche'],
  ['2026-11-05','c','Se registran unas cuatro fallas en una semana en el portón del −1.'],
  ['2026-11-05','a','Acusa recibo y enviará a su contratista a revisar.','acuse'],
  ['2026-11-06','c','Nueva falla a las 8:30 y luego otra en el portón del piso 1 a las 20:00.'],
@@ -305,9 +381,11 @@ const CASES=[
  ['2026-12-02','c','La comunidad envía los contactos de tres proveedores.'],
  ['2026-12-03','a','«Recibidos, gracias.»','acuse'],
  ['2026-12-09','c','Una semana sin respuesta. Las fallas del portón del subterráneo van en aumento.']]},
-{id:'subterraneo',t:'Filtraciones en el estacionamiento subterráneo',s:'o',from:'2026-07-01',
+{id:'subterraneo',t:'Filtraciones en el estacionamiento subterráneo',s:'o',from:'2025-10-06',
  sum:'El agua entra por varios puntos del techo del subterráneo y ya daña equipos. Las lluvias de julio dejaron los puntos a la vista; la administración los marcó con pintura para que se pudieran inspeccionar en seco.',
- ev:[['2026-07-01','c','En reunión con Aitue: filtraciones en el subterráneo, canalizadas con tuberías.'],
+ ph:[['subterraneo-losa','Losa del subterráneo con la marca de una filtración activa','17 jul 2026']],
+ ev:[['2025-10-06','c','La administración de entonces pregunta si se terminaron de reparar las filtraciones del −1, y lo reitera el 13 de octubre.'],
+ ['2026-07-01','c','En reunión con Aitue: filtraciones en el subterráneo, canalizadas con tuberías.'],
  ['2026-07-13','a','En su planilla de seguimiento marca estas filtraciones como «Resuelto».','solucion'],
  ['2026-07-17','c','Cuatro días después, con las lluvias, se ven múltiples puntos de ingreso de agua. Se marcan con pintura para la inspección.'],
  ['2026-10-23','c','Las filtraciones siguen pendientes y ya dañan equipos.'],
@@ -315,7 +393,7 @@ const CASES=[
  ['2026-11-20','a','En terreno, indica que este trabajo lo ve otra área de la inmobiliaria. No da plazo.','acuse']]},
 {id:'napa',t:'Inundaciones del estacionamiento −1',s:'o',from:'2026-06-09',
  sum:'Con cada lluvia fuerte el subterráneo se inunda y el agua brota por la base de los muros. Las bodegas afectadas siguen esperando. Aitue dice que la lluvia estuvo «fuera del escenario proyectado» y que estudia una solución; a diciembre no hay obra.',
- ph:[['subterraneo-agua-2','Estacionamiento −1 inundado','2 ago 2026'],['subterraneo-muro','Agua que brota por la base de un muro del subterráneo','2 ago 2026'],['subterraneo-agua-1','Agua acumulada entre los estacionamientos','9 jun 2026']],
+ ph:[['subterraneo-agua-2','Estacionamiento −1 inundado','2 ago 2026'],['bicicletero-muro','Bicicletero: agua que entra por el muro norte','17 jul 2026'],['subterraneo-muro','Agua que brota por la base de un muro del subterráneo','2 ago 2026'],['subterraneo-agua-1','Agua acumulada entre los estacionamientos','9 jun 2026']],
  ev:[['2026-06-09','c','Agua acumulada en el estacionamiento −1 tras las lluvias.'],
  ['2026-08-02','c','Nueva inundación del −1; el agua escurre por los muros.'],
  ['2026-09-03','a','Atribuye el evento a lluvias «fuera del escenario proyectado», asegura que no hay riesgo estructural y dice que su área de proyectos busca una solución.','acuse'],
@@ -351,29 +429,34 @@ const CASES=[
  ['2026-07-17','c','Tras las lluvias, entra agua por el muro norte, bajo el guardapolvo, y se desprende la pintura.'],
  ['2026-11-20','c','Se constatan grietas en el cielo y agua acumulada en la terraza.'],
  ['2026-11-20','a','Revisará las garantías correspondientes.','acuse']]},
-{id:'juntas',t:'Juntas de cerámica en hall y pasillos',s:'o',from:'2026-09-03',
+{id:'juntas',t:'Cerámicas y juntas del hall y pasillos',s:'o',from:'2025-10-06',
  sum:'Quedaron separaciones de más de 1 cm entre cerámicas. Aitue propone tapar el espacio con un perfil sobrepuesto; la comunidad pide la junta de dilatación que corresponde técnicamente.',
  ph:[['cubre-juntas','El perfil dorado que se propuso sobreponer en los pasillos','7 dic 2026']],
- ev:[['2026-09-03','c','En reunión se revisan las juntas de los cerámicos del acceso y se acuerda buscar un embellecedor de aluminio o similar.'],
+ ev:[['2025-10-06','c','Tras los trabajos en los cerámicos del hall de acceso, varios siguen sueltos.'],
+ ['2026-07-01','c','En reunión con Aitue: baldosas sueltas en el acceso principal y uniones sin fragüe.'],
+ ['2026-09-03','c','En reunión se revisan las juntas de los cerámicos del acceso y se acuerda buscar un embellecedor de aluminio o similar.'],
  ['2026-09-17','a','Define instalar un perfil de dilatación de aluminio en pisos y muros del hall la semana del 26 de octubre.','plazo'],
  ['2026-11-20','a','Casi un mes después de esa fecha, presenta un diseño y propone instalar una muestra.','plazo'],
  ['2026-12-07','c','El Comité rechaza el perfil sobrepuesto de color dorado como solución cosmética y pide levantar las cerámicas e instalar juntas reales.']]},
-{id:'quincho1',t:'Quincho 1: cielo del acceso y pilares',s:'o',from:'2026-07-01',
+{id:'quincho1',t:'Quincho 1: cielo del acceso y pilares',s:'o',from:'2025-10-06',
  sum:'Una parte del techo se desprendió en un temporal, y las reparaciones del cielo del acceso y de los pilares no aparecían en la programación de trabajos.',
- ev:[['2026-07-01','c','En reunión con Aitue: falta un elemento del techo, desprendido durante un temporal.'],
+ ev:[['2025-10-06','c','El techo del quincho 1, lado piscina, sigue sin reponer.'],
+ ['2026-07-01','c','En reunión con Aitue: falta un elemento del techo, desprendido durante un temporal.'],
  ['2026-10-21','c','Los trabajos del cielo y los pilares no figuran en la programación.'],
  ['2026-11-20','a','En terreno, se compromete a enviar una propuesta de protección exterior.','plazo']]},
-{id:'gimnasio',t:'Gimnasio: melaminas desprendidas',s:'o',from:'2026-11-16',
+{id:'gimnasio',t:'Gimnasio: revestimiento incompleto y melaminas que se caen',s:'o',from:'2025-10-06',
  sum:'Una melamina se desprendió de la pared y otras están a punto de caer.',
  ph:[['gimnasio-melamina','Panel de melamina caído junto a una bicicleta','16 nov 2026']],
- ev:[['2026-11-16','c','Se reporta una melamina caída y otras sueltas.'],['2026-11-16','a','Acusa recibo y evaluará las acciones.','acuse']]},
+ ev:[['2025-10-06','c','Faltan todavía piezas del revestimiento del gimnasio.'],
+ ['2026-11-16','c','Se reporta una melamina caída y otras sueltas.'],['2026-11-16','a','Acusa recibo y evaluará las acciones.','acuse']]},
 {id:'lavanderia',t:'Bodegas ocupando la lavandería tras inundación',s:'o',from:'2026-10-05',
  sum:'Dos bodegas afectadas por las inundaciones del último temporal siguen ocupando el espacio de la lavandería.',
  ev:[['2026-10-05','c','Se pide fecha para retirar las bodegas de la lavandería.'],['2026-10-06','a','Está cotizando el trabajo con un contratista.','acuse']]},
-{id:'techo',t:'Techo y azoteas: membrana mal sellada',s:'o',from:'2026-06-03',
+{id:'techo',t:'Techo y azoteas: membrana mal sellada',s:'o',from:'2025-10-06',
  sum:'La membrana impermeable de las azoteas no está bien adherida en sus bordes y se instaló con distintas técnicas. El agua sigue entrando al quincho aéreo, al cowork y a los últimos pisos. Aitue prometió en septiembre un informe técnico externo de todo el edificio; no consta que exista.',
  ph:[['techo-1','Esquina de la azotea: membrana suelta y parches de mortero sobre el encuentro con el muro','3 jun 2026'],['techo-2','Borde de la membrana despegado y grieta en el parche','3 jun 2026'],['techo-3','Membrana levantada en la unión con el muro','3 jun 2026']],
- ev:[['2026-06-03','c','La comunidad fotografía la azotea: membrana suelta en los encuentros con los muros, tapada con parches de mortero.'],
+ ev:[['2025-10-06','c','Se reporta una filtración en el techo de la zona de medidores de agua del piso 12.'],
+ ['2026-06-03','c','La comunidad fotografía la azotea: membrana suelta en los encuentros con los muros, tapada con parches de mortero.'],
  ['2026-07-01','c','En reunión con Aitue: membrana de las azoteas sin correcta adhesión en los costados y con distintas técnicas de instalación; goteras en el quincho aéreo y el cowork.'],
  ['2026-07-13','a','En su planilla: la constructora trabajará los sectores para uniformar el material; necesita superficie seca para seguir.','plazo'],
  ['2026-07-17','c','Tras las lluvias, agua desde la azotea gotea por un ducto sobre un calefón de la sala térmica.'],
@@ -432,8 +515,65 @@ document.getElementById('cases').innerHTML=sorted.map(c=>{
  <ol class="tl">${c.ev.map(e=>`<li><time>${f(e[0])}</time><span class="who ${e[1]}">${e[1]==='a'?'Aitue':'Comunidad'}</span><span class="tx">${esc(e[2])}</span></li>`).join('')}</ol></article>`;
 }).join('');
 
+
+/* planilla 13 jul */
+const PL=[[1,'Membrana de las azoteas mal adherida y con distintas técnicas de instalación','La constructora trabajará los sectores para uniformar la materialidad','p'],
+[2,'Elementos de extracción de aire sueltos','En proceso','p'],[3,'Tabiquería suelta en el acceso a la sala térmica','En proceso','p'],
+[4,'Pintura no apta en las paredes del quincho aéreo','«La pintura corresponde a la que especifica proyecto»; cualquier modificación «debe ser una mejora por parte de comunidad»','m'],
+[5,'Pintura insuficiente en los accesos al quincho aéreo y al cowork','En proceso','p'],[6,'Termopanel del quincho aéreo en mal estado','En proceso','p'],
+[7,'Goteras en la losa del quincho aéreo y del cowork','Se trabajó el sector; monitoreando con las lluvias','p'],[8,'Baldosas sueltas en el acceso principal y uniones sin fragüe','En proceso','p'],
+[9,'Daños por filtraciones en los pisos 8 a 12 (válvulas de presión)','Resuelto','r'],[10,'Timers sin rotulación','Inducción en terreno','r'],
+[11,'Citofonía exterior suelta','«No corresponde a garantías». Resuelto: corresponde a mantención','m'],
+[12,'Pandereta suelta en estacionamientos','«No corresponde a garantías». Resuelto: corresponde a mantención','m'],
+[13,'Techo del quincho del piso 1 desprendido en un temporal','Presentará una opción de cubierta','p'],[14,'Tablas desprendidas en la fachada','Ingresará personal','p'],
+[15,'Piscina pendiente de revisión','Trabajos programados para octubre de 2026','p'],
+[16,'Sensores de movimiento del subterráneo sin funcionar','Resuelto: mantención','m'],
+[17,'Ducto de basura sin potencia','Resuelto: revisión de mantención','m'],
+[18,'Filtraciones del subterráneo canalizadas con tuberías','Resuelto: semana de ingreso de mantención','m']];
+const PLC={m:['r','Mantención o mejora a cargo de la comunidad'],p:['a','En proceso'],r:['g','Resuelto']};
+const pm=PL.filter(x=>x[3]==='m').length;
+document.getElementById('pl-n').textContent=pm+' de '+PL.length;
+document.querySelector('#pl tbody').innerHTML=PL.map(([n,o,a,c])=>`<tr><td>${n}</td><td>${esc(o)}</td><td>${esc(a)}</td><td><span class="chip ${PLC[c][0]}">${esc(PLC[c][1])}</span></td></tr>`).join('');
+/* promesas */
+const PR=[['sem. 21 sep','Reparar la cerradura del salón gourmet','Ningún correo confirma la reparación','s'],
+['sem. 5 oct','Embellecedores en los pernos de las puertas de aluminio','Ningún correo confirma la instalación','s'],
+['sem. 5 oct','Sobrecimiento en la sala del generador para que no entre agua lluvia (reclamado desde octubre de 2025)','Ningún correo confirma la obra','s'],
+['6 nov','Entregar las especificaciones técnicas del edificio','Entregadas el 4 de noviembre','c'],
+['8 oct','Terminación de la filtración del piso 4','Ejecutada','c'],
+['13 oct','Levantamiento topográfico del −1 para estudiar la napa','Ningún correo informa resultados ni obra','s'],
+['sem. 26 oct','Reparar el cielo del baño del quincho exterior','Ningún correo confirma la reparación','s'],
+['sem. 26 oct','Pintar el muro del quincho del piso 15','Ningún correo confirma la pintura','s'],
+['sem. 26 oct','Perfil de dilatación en el hall de acceso','La muestra se presentó el 20 de noviembre y la comunidad la rechazó','x'],
+['última sem. oct','Piscina «completamente resuelta antes del inicio de la temporada»','Sin terminar al 10 de diciembre','x'],
+['1.ª sem. nov','Subir el radier de las bodegas inundadas','Ningún correo confirma la obra','s'],
+['16 nov','Visita de un técnico externo al portón','Se realizó','c'],
+['23 nov','Retomar los trabajos de la piscina','Se retomaron y se detuvieron el 2 de diciembre','h'],
+['sin fecha','Informe técnico externo de todo el edificio (techumbre)','En septiembre todavía buscaba al profesional; no consta que exista','s']];
+const PRC={c:['g','Cumplido'],x:['r','No cumplido'],h:['a','A medias'],s:['n','Sin registro']};
+const pc=PR.filter(x=>x[3]==='c').length;
+document.getElementById('pr-n').textContent=pc+' de '+PR.length;
+document.querySelector('#pr tbody').innerHTML=PR.map(([d,t,q,c])=>`<tr><td>${esc(d)}</td><td>${esc(t)}</td><td>${esc(q)}</td><td><span class="chip ${PRC[c][0]}">${esc(PRC[c][1])}</span></td></tr>`).join('');
+/* edificio */
+const WIN=[2,5,6,7,9,11,12,13,15], VAL=[8,9,10,11,12];
+document.getElementById('bld').innerHTML=Array.from({length:15},(_,i)=>15-i).map(f=>`<div class="fl"><span>Piso ${f}</span><div>${WIN.includes(f)?'<i class="w"></i>':''}${VAL.includes(f)?'<i class="v"></i>':''}</div></div>`).join('');
+/* reclamos.cl */
+const RC=[['abr 2026','Pésima post venta (Concepción)','https://www.reclamos.cl/reclamo/2026/apr/inmobiliaria-aitue-p-sima-post-venta','Sin estado'],
+['may 2023','Mal aislamiento y calderas en mal estado','','No resuelto'],
+['may 2022','Pésima post venta (La Florida)','https://www.reclamos.cl/node/897989','Sin estado'],
+['jul 2021','Engaño','','No resuelto'],
+['dic 2018','Postventa pésima atención','','No resuelto'],
+['sep 2018','Humedad en casas nuevas','','No resuelto'],
+['dic 2017','Correos','','No resuelto'],
+['may 2017','Propaganda engañosa y gift card no entregada','','Resuelto'],
+['mar 2017','Post venta, nula gestión','','No resuelto']];
+document.querySelector('#rc tbody').innerHTML=RC.map(([d,t,u,s])=>`<tr><td>${esc(d)}</td><td>${u?`<a href="${esc(u)}" rel="noopener nofollow">${esc(t)}</a>`:esc(t)}</td><td><span class="chip ${s==='Resuelto'?'g':s==='No resuelto'?'r':'n'}">${esc(s)}</span></td></tr>`).join('');
+/* tiempos de respuesta */
+const rts=[];CASES.forEach(c=>{const ev=c.ev;ev.forEach((e,i)=>{if(e[1]!=='c')return;const n=ev.slice(i+1).find(x=>x[1]==='a');if(n)rts.push(days(D(e[0]),D(n[0])))})});
+rts.sort((a,b)=>a-b);const med=rts[Math.floor(rts.length/2)];const fast=rts.filter(x=>x<=1).length;
+document.getElementById('rt').textContent=`Entre cada reclamo de la comunidad y la siguiente respuesta de Aitue pasan, en la mediana, ${med} días. Solo en ${fast} de ${rts.length} casos contestó el mismo día o al siguiente. De las respuestas registradas, solo ${cnt.solucion} entregaron lo pedido.`;
+
 /* tally */
-const K=[['acuse','Acuse de recibo o «revisaremos», sin fecha',1],['traspaso','Traspasa el problema o el costo a la comunidad',1],['plazo','Compromete una fecha o propuesta',0],['solucion','Ejecuta o entrega lo pedido',0]];
+const K=[['acuse','Acuse de recibo o «revisaremos», sin fecha',1],['parche','Parche provisorio con piezas usadas',1],['traspaso','Traspasa el problema o el costo a la comunidad',1],['plazo','Compromete una fecha o propuesta',0],['solucion','Ejecuta o entrega lo pedido',0]];
 const cnt=Object.fromEntries(K.map(k=>[k[0],allA.filter(e=>e[3]===k[0]).length]));
 const mx=Math.max(...Object.values(cnt));
 document.getElementById('tally').innerHTML=K.map(([k,l,h])=>`<div class="rw${h?' hi':''}"><div class="rl"><span>${esc(l)}</span><b>${cnt[k]}</b></div><div class="tr"><i style="width:${cnt[k]/mx*100}%"></i></div></div>`).join('')+`<p class="meta" style="margin:6px 0 0">${allA.length} respuestas en total. La entrega de documentos cuenta como solución.</p>`;
