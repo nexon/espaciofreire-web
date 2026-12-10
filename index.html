@@ -48,8 +48,8 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
 .brand{font:800 17px Archivo,sans-serif;margin-right:auto}
-.top nav{display:flex;gap:18px;overflow-x:auto;font-size:14px}
-.top nav a{text-decoration:none;color:var(--mute);white-space:nowrap;padding:6px 0}
+.top nav{display:flex;max-width:100%;gap:18px;overflow-x:auto;font-size:14px}
+.top nav a{flex:0 0 auto;text-decoration:none;color:var(--mute);white-space:nowrap;padding:6px 0}
 .top nav a:hover{color:var(--ink)}
 @media(max-width:900px){.top{position:static}}
 </style>
@@ -487,11 +487,16 @@ const maxd=Math.max(...open.map(c=>days(D(c.from),AS_OF)));
 const gate=CASES.find(c=>c.id==='portones');
 const allA=CASES.flatMap(c=>c.ev.filter(e=>e[1]==='a'));
 
+const opd=open.map(c=>days(D(c.from),AS_OF));
+const rt0=[];CASES.forEach(c=>c.ev.forEach((e,i)=>{if(e[1]!=='c')return;const n=c.ev.slice(i+1).find(x=>x[1]==='a');if(n)rt0.push(days(D(e[0]),D(n[0])))}));rt0.sort((a,b)=>a-b);
+const PRN=[3,14];
 document.getElementById('figs').innerHTML=[
- [open.length,'casos abiertos de '+CASES.length,1],
- [maxd,'días esperando el caso más antiguo',1],
- [days(D(gate.from),AS_OF),'días con los portones fallando',0],
- [CASES.reduce((n,c)=>n+(c.ph?c.ph.length:0),0),'fotos de la comunidad en esta página',0]
+ [open.length+' de '+CASES.length,'casos siguen abiertos',1],
+ [Math.round(opd.reduce((a,b)=>a+b,0)/opd.length),'días llevan abiertos, en promedio',1],
+ [rt0[Math.floor(rt0.length/2)],'días tarda Aitue en responder un reclamo (mediana)',0],
+ [PRN[0]+' de '+PRN[1],'promesas con fecha cumplidas',1],
+ [maxd,'días esperando el caso más antiguo',0],
+ [days(D(gate.from),AS_OF),'días con los portones fallando',0]
 ].map(([n,l,r])=>`<div class="fg"><div class="n${r?' r':''}">${n}</div><div class="l">${esc(l)}</div></div>`).join('');
 
 /* gantt */
