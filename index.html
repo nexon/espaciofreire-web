@@ -570,7 +570,7 @@ document.querySelector('#rc tbody').innerHTML=RC.map(([d,t,u,s])=>`<tr><td>${esc
 /* tiempos de respuesta */
 const rts=[];CASES.forEach(c=>{const ev=c.ev;ev.forEach((e,i)=>{if(e[1]!=='c')return;const n=ev.slice(i+1).find(x=>x[1]==='a');if(n)rts.push(days(D(e[0]),D(n[0])))})});
 rts.sort((a,b)=>a-b);const med=rts[Math.floor(rts.length/2)];const fast=rts.filter(x=>x<=1).length;
-document.getElementById('rt').textContent=`Entre cada reclamo de la comunidad y la siguiente respuesta de Aitue pasan, en la mediana, ${med} días. Solo en ${fast} de ${rts.length} casos contestó el mismo día o al siguiente. De las respuestas registradas, solo ${cnt.solucion} entregaron lo pedido.`;
+document.getElementById('rt').textContent=`Entre cada reclamo de la comunidad y la siguiente respuesta de Aitue pasan, en la mediana, ${med} días. Solo en ${fast} de ${rts.length} casos contestó el mismo día o al siguiente. De las respuestas registradas, solo ${CASES.reduce((n,c)=>n+c.ev.filter(e=>e[3]==='solucion').length,0)} entregaron lo pedido.`;
 
 /* tally */
 const K=[['acuse','Acuse de recibo o «revisaremos», sin fecha',1],['parche','Parche provisorio con piezas usadas',1],['traspaso','Traspasa el problema o el costo a la comunidad',1],['plazo','Compromete una fecha o propuesta',0],['solucion','Ejecuta o entrega lo pedido',0]];
