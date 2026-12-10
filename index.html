@@ -98,7 +98,7 @@ a{color:inherit}
   <figure><a href="#sensores"><img src="img/sensor-cinta.jpg" alt="Sensor con cinta adhesiva bajo una losa con filtraciones"></a><figcaption>Sensor con cinta adhesiva y losa con filtraciones, 23 oct.</figcaption></figure>
   <figure><a href="#techo"><img src="img/techo-1.jpg" alt="Membrana suelta y parches de mortero en la azotea"></a><figcaption>Azotea: membrana suelta tapada con mortero, 3 jun.</figcaption></figure>
   <figure><a href="#napa"><img src="img/subterraneo-agua-2.jpg" alt="Estacionamiento subterráneo inundado"></a><figcaption>Estacionamiento −1 inundado, 2 ago.</figcaption></figure>
-  <figure><img src="img/ceramica-levantada.jpg" alt="Cerámicas de piso despegadas y levantadas"><figcaption>Cerámicas despegadas y levantadas, 25 jun.</figcaption></figure>
+  <figure><a href="#gourmet"><img src="img/ceramica-levantada.jpg" alt="Cerámicas despegadas y levantadas en el salón gourmet"></a><figcaption>Salón gourmet: cerámicas levantadas, 25 jun.</figcaption></figure>
 </section>
 <style>
 #dias{background:var(--band)}
@@ -343,9 +343,11 @@ const CASES=[
  ['2026-11-02','c','Se desprende una baldosa de la parrilla durante su uso.'],
  ['2026-11-03','a','Verificará si sigue dentro de la garantía de 3 años.','acuse'],
  ['2026-11-20','a','Incluye techo y baldosas en la lista de pendientes, sin fecha.','acuse']]},
-{id:'gourmet',t:'Salón gourmet: filtración, grietas y baldosas',s:'o',from:'2026-07-01',
+{id:'gourmet',t:'Salón gourmet: filtración, grietas y baldosas',s:'o',from:'2026-06-25',
  sum:'Baldosas sueltas, agua que entra por el muro norte, pintura desprendida, grietas en el cielo y una terraza que acumula agua porque la pendiente no alcanza.',
- ev:[['2026-07-01','c','En reunión con Aitue: baldosas sueltas en el salón gourmet.'],
+ ph:[['ceramica-levantada','Cerámicas despegadas y levantadas en el salón gourmet','25 jun 2026']],
+ ev:[['2026-06-25','c','Las cerámicas del salón gourmet se despegan y se levantan.'],
+ ['2026-07-01','c','En reunión con Aitue: baldosas sueltas en el salón gourmet.'],
  ['2026-07-17','c','Tras las lluvias, entra agua por el muro norte, bajo el guardapolvo, y se desprende la pintura.'],
  ['2026-11-20','c','Se constatan grietas en el cielo y agua acumulada en la terraza.'],
  ['2026-11-20','a','Revisará las garantías correspondientes.','acuse']]},
@@ -406,7 +408,7 @@ document.getElementById('figs').innerHTML=[
  [open.length,'casos abiertos de '+CASES.length,1],
  [maxd,'días esperando el caso más antiguo',1],
  [days(D(gate.from),AS_OF),'días con los portones fallando',0],
- [CASES.reduce((n,c)=>n+(c.ph?c.ph.length:0),0)+1,'fotos de la comunidad en esta página',0]
+ [CASES.reduce((n,c)=>n+(c.ph?c.ph.length:0),0),'fotos de la comunidad en esta página',0]
 ].map(([n,l,r])=>`<div class="fg"><div class="n${r?' r':''}">${n}</div><div class="l">${esc(l)}</div></div>`).join('');
 
 /* gantt */
